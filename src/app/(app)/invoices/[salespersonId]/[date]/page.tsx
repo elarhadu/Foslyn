@@ -46,7 +46,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ salesp
           </thead>
           <tbody>
             {lines.map((l) => (
-              <tr key={l.name} className="border-b border-neutral-100">
+              <tr key={l.key} className="border-b border-neutral-100">
                 <td className="py-2">{l.name}</td>
                 {hasReturns && <td className="py-2 text-right">{qty(l.issued)}</td>}
                 {hasReturns && <td className="py-2 text-right">{qty(l.returned)}</td>}

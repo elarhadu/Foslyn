@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Bell, Search } from "lucide-react";
 
-export function TopBar({ email, openShortages }: { email: string; openShortages: number }) {
-  const initial = (email[0] ?? "F").toUpperCase();
+export function TopBar({ name, openShortages }: { name: string; openShortages: number }) {
+  const initial = (name[0] ?? "F").toUpperCase();
   return (
     <header className="no-print sticky top-0 z-10 border-b border-neutral-200 bg-white/90 backdrop-blur">
       <div className="flex h-16 items-center gap-4 px-4 lg:px-6">
@@ -35,7 +35,7 @@ export function TopBar({ email, openShortages }: { email: string; openShortages:
             <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-50 text-sm font-semibold text-brand-700">
               {initial}
             </span>
-            <span className="hidden text-sm text-neutral-700 sm:block">{email}</span>
+            <span className="hidden text-sm text-neutral-700 sm:block">{name}</span>
           </div>
         </div>
       </div>

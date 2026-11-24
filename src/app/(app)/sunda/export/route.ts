@@ -6,7 +6,7 @@ const cell = (v: string | number | null) => {
   return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
 };
 
-/** One row per order line, for Daddy's spreadsheets. */
+/** One row per order line, for the accounts spreadsheets. */
 export async function GET() {
   const orders = await getOrderSummaries();
   const rows = [["Order ID", "Order date", "Status", "Amount paid (GHS)", "Product", "Ordered", "Collected", "At Sunda"]];

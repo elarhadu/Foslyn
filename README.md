@@ -54,7 +54,7 @@ curl -X POST http://127.0.0.1:54321/auth/v1/admin/users \
 ## Not built yet
 
 - Salesperson logins (van stock, declared cash entered by them)
-- Reconciliation report for Daddy
+- Reconciliation report for the accounts review
 - Bad goods, debtors / creditors, bad debt and write-offs
 - Changing the monthly target from the app (it's the `settings.monthly_target` row, default GH₵3,000,000)
 - Products that Sunda sends but weren't on the order ("overloads") can't be added to a pickup yet

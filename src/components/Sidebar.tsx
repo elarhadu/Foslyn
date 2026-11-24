@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Banknote, Boxes, ChevronRight, ClipboardCheck, FileText, Home, LogOut, Package, ArrowLeftRight,
-  ShoppingBag, Truck, Users,
+  Banknote, Boxes, ChevronRight, ClipboardCheck, FileText, HandCoins, Home, LogOut, Package, ArrowLeftRight,
+  ShoppingBag, Store, Truck, UserCog, Users,
 } from "lucide-react";
 import { signOut } from "@/modules/core/auth";
 
@@ -19,17 +19,22 @@ const main: Item[] = [
   { href: "/issue", label: "Issue / return", icon: ArrowLeftRight },
   { href: "/invoices", label: "Invoices", icon: FileText },
   { href: "/shop", label: "Shop sales", icon: ShoppingBag },
+  { href: "/customers", label: "Customers", icon: Store },
+  { href: "/debtors", label: "Debtors", icon: HandCoins },
   { href: "/cash", label: "Cash-up", icon: Banknote, count: "openShortages", alert: true },
   { href: "/stock/count", label: "Stock count", icon: ClipboardCheck },
 ];
 
-const config: Item[] = [
+const settings: Item[] = [
   { href: "/products", label: "Products", icon: Package, count: "products" },
   { href: "/salespeople", label: "Salespeople", icon: Users },
 ];
 
-export function Sidebar({ counts }: { counts: SidebarCounts }) {
+const adminOnly: Item[] = [{ href: "/users", label: "Users", icon: UserCog }];
+
+export function Sidebar({ counts, isAdmin }: { counts: SidebarCounts; isAdmin: boolean }) {
   const path = usePathname();
+  const config = isAdmin ? [...settings, ...adminOnly] : settings;
   // Longest matching prefix wins, so /stock/count doesn't also light up /stock.
   const all = [...main, ...config];
   const active = all
@@ -66,7 +71,7 @@ export function Sidebar({ counts }: { counts: SidebarCounts }) {
   };
 
   return (
-    <aside className="no-print fixed inset-y-0 left-0 z-20 hidden w-[272px] flex-col bg-navy-900 px-4 py-6 lg:flex">
+    <aside className="no-print fixed inset-y-0 left-0 z-20 hidden w-[272px] flex-col overflow-y-auto bg-navy-900 px-4 py-6 lg:flex">
       <Link href="/" className="mb-8 flex items-center gap-2.5 px-2">
         <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 text-lg font-bold text-white">F</span>
         <span>

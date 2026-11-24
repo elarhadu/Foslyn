@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { cedis, cedisWhole, qty, today } from "@/modules/core/format";
 import { getDashboard, type Activity } from "@/modules/dashboard/data";
+import { getMe } from "@/modules/users/data";
 import { InventoryChart } from "@/components/InventoryChart";
 import { TargetGauge } from "@/components/TargetGauge";
 import { Empty, ProductTile } from "@/components/ui";
@@ -34,7 +35,8 @@ function greeting() {
 }
 
 export default async function Dashboard() {
-  const d = await getDashboard();
+  const [d, me] = await Promise.all([getDashboard(), getMe()]);
+  const firstName = me?.name.includes("@") ? "" : (me?.name.split(" ")[0] ?? "");
   const pct = d.target.target ? (d.target.done / d.target.target) * 100 : 0;
   const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
   // Active alerts first, so the one dropped on short screens is a quiet one.
@@ -64,7 +66,7 @@ export default async function Dashboard() {
       <div className="grid shrink-0 gap-4 lg:grid-cols-3 xl:grid-cols-[1.15fr_1fr_1fr_1fr]">
         <header className="flex flex-col justify-center lg:col-span-3 xl:col-span-1">
           <p className="text-sm text-neutral-500">{greeting()}</p>
-          <h1 className="text-2xl font-semibold tracking-tight">Welcome back, Foslyn!</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Welcome back{firstName ? `, ${firstName}` : ""}!</h1>
           <p className={`text-sm text-neutral-500 ${veryShortScreenHidden}`}>Here&apos;s what&apos;s happening with your stock today.</p>
         </header>
         <KpiCard
